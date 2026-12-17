@@ -1,0 +1,35 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local database credentials
+/backend/config/database.local.php
+/backend/config/secrets.php
+
+# AI API credentials
+/ai/secrets.json
+
+# PHP dependencies
+/vendor/
+
+# JavaScript dependencies
+node_modules/
+
+# Python dependencies and cache
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
