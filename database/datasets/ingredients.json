@@ -1,0 +1,602 @@
+[
+    {
+        "name": "Rice",
+        "malayalam_name": "അരി",
+        "category": "Grains",
+        "description": "A staple grain used in Kerala meals."
+    },
+    {
+        "name": "Rice Flour",
+        "malayalam_name": "അരിപ്പൊടി",
+        "category": "Flour",
+        "description": "Flour made from ground rice."
+    },
+    {
+        "name": "Matta Rice",
+        "malayalam_name": "മട്ട അരി",
+        "category": "Grains",
+        "description": "Traditional Kerala red parboiled rice."
+    },
+    {
+        "name": "Wheat Flour",
+        "malayalam_name": "ഗോതമ്പുപൊടി",
+        "category": "Flour",
+        "description": "Whole wheat flour used for chapati."
+    },
+    {
+        "name": "Maida",
+        "malayalam_name": "മൈദ",
+        "category": "Flour",
+        "description": "Refined wheat flour used in snacks and parotta."
+    },
+    {
+        "name": "Semolina",
+        "malayalam_name": "റവ",
+        "category": "Grains",
+        "description": "Coarse wheat product used in upma."
+    },
+    {
+        "name": "Flattened Rice",
+        "malayalam_name": "അവൽ",
+        "category": "Grains",
+        "description": "Flattened rice used in traditional snacks."
+    },
+    {
+        "name": "Basmati Rice",
+        "malayalam_name": "ബസ്മതി അരി",
+        "category": "Grains",
+        "description": "Aromatic long-grain rice used in biryani."
+    },
+    {
+        "name": "Finger Millet Flour",
+        "malayalam_name": "റാഗിപ്പൊടി",
+        "category": "Flour",
+        "description": "Millet flour used in porridge and puttu."
+    },
+    {
+        "name": "Jeerakasala Rice",
+        "malayalam_name": "ജീരകശാല അരി",
+        "category": "Grains",
+        "description": "Aromatic short-grain rice used in Malabar biryani."
+    },
+    {
+        "name": "Onion",
+        "malayalam_name": "സവാള",
+        "category": "Vegetables",
+        "description": "A common base ingredient for curries."
+    },
+    {
+        "name": "Shallots",
+        "malayalam_name": "ചെറിയ ഉള്ളി",
+        "category": "Vegetables",
+        "description": "Small onions used in traditional Kerala dishes."
+    },
+    {
+        "name": "Tomato",
+        "malayalam_name": "തക്കാളി",
+        "category": "Vegetables",
+        "description": "Adds acidity and flavour to curries."
+    },
+    {
+        "name": "Potato",
+        "malayalam_name": "ഉരുളക്കിഴങ്ങ്",
+        "category": "Vegetables",
+        "description": "A starchy vegetable used in stews and curries."
+    },
+    {
+        "name": "Carrot",
+        "malayalam_name": "കാരറ്റ്",
+        "category": "Vegetables",
+        "description": "A root vegetable used in avial and thoran."
+    },
+    {
+        "name": "Beetroot",
+        "malayalam_name": "ബീറ്റ്റൂട്ട്",
+        "category": "Vegetables",
+        "description": "A colourful root vegetable used in thoran."
+    },
+    {
+        "name": "Cabbage",
+        "malayalam_name": "കാബേജ്",
+        "category": "Vegetables",
+        "description": "A leafy vegetable commonly used in thoran."
+    },
+    {
+        "name": "Cauliflower",
+        "malayalam_name": "കോളിഫ്ലവർ",
+        "category": "Vegetables",
+        "description": "A vegetable used in curries and stir-fries."
+    },
+    {
+        "name": "Drumstick",
+        "malayalam_name": "മുരിങ്ങക്കായ",
+        "category": "Vegetables",
+        "description": "Moringa pods used in sambar and avial."
+    },
+    {
+        "name": "Ash Gourd",
+        "malayalam_name": "കുമ്പളങ്ങ",
+        "category": "Vegetables",
+        "description": "A mild vegetable used in olan and avial."
+    },
+    {
+        "name": "Pumpkin",
+        "malayalam_name": "മത്തങ്ങ",
+        "category": "Vegetables",
+        "description": "A sweet vegetable used in erissery."
+    },
+    {
+        "name": "Elephant Foot Yam",
+        "malayalam_name": "ചേന",
+        "category": "Vegetables",
+        "description": "A traditional tuber used in kalan and avial."
+    },
+    {
+        "name": "Raw Banana",
+        "malayalam_name": "പച്ചക്കായ",
+        "category": "Vegetables",
+        "description": "Unripe banana used in savoury Kerala dishes."
+    },
+    {
+        "name": "Bitter Gourd",
+        "malayalam_name": "പാവയ്ക്ക",
+        "category": "Vegetables",
+        "description": "A bitter vegetable used in stir-fries and curries."
+    },
+    {
+        "name": "Okra",
+        "malayalam_name": "വെണ്ടയ്ക്ക",
+        "category": "Vegetables",
+        "description": "A green vegetable used in sambar and pachadi."
+    },
+    {
+        "name": "Brinjal",
+        "malayalam_name": "വഴുതനങ്ങ",
+        "category": "Vegetables",
+        "description": "Eggplant used in curries and sambar."
+    },
+    {
+        "name": "Cucumber",
+        "malayalam_name": "വെള്ളരിക്ക",
+        "category": "Vegetables",
+        "description": "A vegetable used in pachadi and curries."
+    },
+    {
+        "name": "Snake Gourd",
+        "malayalam_name": "പടവലങ്ങ",
+        "category": "Vegetables",
+        "description": "A long vegetable used in thoran and avial."
+    },
+    {
+        "name": "Yardlong Beans",
+        "malayalam_name": "അച്ചിങ്ങപ്പയർ",
+        "category": "Vegetables",
+        "description": "Long green beans used in traditional stir-fries."
+    },
+    {
+        "name": "Tapioca",
+        "malayalam_name": "കപ്പ",
+        "category": "Vegetables",
+        "description": "Cassava root commonly served with fish curry."
+    },
+    {
+        "name": "Coconut",
+        "malayalam_name": "തേങ്ങ",
+        "category": "Fruits",
+        "description": "A traditional ingredient used in Kerala cooking."
+    },
+    {
+        "name": "Ripe Banana",
+        "malayalam_name": "പഴം",
+        "category": "Fruits",
+        "description": "A sweet fruit served with puttu and used in snacks."
+    },
+    {
+        "name": "Nendran Banana",
+        "malayalam_name": "നേന്ത്രപ്പഴം",
+        "category": "Fruits",
+        "description": "A banana variety used in pazham pori and desserts."
+    },
+    {
+        "name": "Mango",
+        "malayalam_name": "മാങ്ങ",
+        "category": "Fruits",
+        "description": "A seasonal fruit used in curries and pickles."
+    },
+    {
+        "name": "Jackfruit",
+        "malayalam_name": "ചക്ക",
+        "category": "Fruits",
+        "description": "A traditional Kerala fruit used in sweet and savoury dishes."
+    },
+    {
+        "name": "Pineapple",
+        "malayalam_name": "കൈതച്ചക്ക",
+        "category": "Fruits",
+        "description": "A tropical fruit used in pachadi and desserts."
+    },
+    {
+        "name": "Papaya",
+        "malayalam_name": "പപ്പായ",
+        "category": "Fruits",
+        "description": "A tropical fruit eaten ripe or cooked when unripe."
+    },
+    {
+        "name": "Lemon",
+        "malayalam_name": "നാരങ്ങ",
+        "category": "Fruits",
+        "description": "A citrus fruit used in drinks and seasoning."
+    },
+    {
+        "name": "Tamarind",
+        "malayalam_name": "വാളൻപുളി",
+        "category": "Fruits",
+        "description": "A sour fruit pulp used in sambar and curries."
+    },
+    {
+        "name": "Malabar Tamarind",
+        "malayalam_name": "കുടംപുളി",
+        "category": "Fruits",
+        "description": "A souring ingredient traditionally used in Kerala fish curry."
+    },
+    {
+        "name": "Turmeric Powder",
+        "malayalam_name": "മഞ്ഞൾപ്പൊടി",
+        "category": "Spices",
+        "description": "A yellow spice used in curries and marinades."
+    },
+    {
+        "name": "Red Chilli Powder",
+        "malayalam_name": "മുളകുപൊടി",
+        "category": "Spices",
+        "description": "Ground dried chillies used to add heat."
+    },
+    {
+        "name": "Coriander Powder",
+        "malayalam_name": "മല്ലിപ്പൊടി",
+        "category": "Spices",
+        "description": "Ground coriander seeds used in curry masala."
+    },
+    {
+        "name": "Black Pepper",
+        "malayalam_name": "കുരുമുളക്",
+        "category": "Spices",
+        "description": "An aromatic spice widely grown in Kerala."
+    },
+    {
+        "name": "Cumin Seeds",
+        "malayalam_name": "ജീരകം",
+        "category": "Spices",
+        "description": "A fragrant spice used in coconut-based curries."
+    },
+    {
+        "name": "Mustard Seeds",
+        "malayalam_name": "കടുക്",
+        "category": "Spices",
+        "description": "Small seeds commonly used for tempering."
+    },
+    {
+        "name": "Fenugreek Seeds",
+        "malayalam_name": "ഉലുവ",
+        "category": "Spices",
+        "description": "A slightly bitter spice used in curries."
+    },
+    {
+        "name": "Fennel Seeds",
+        "malayalam_name": "പെരുംജീരകം",
+        "category": "Spices",
+        "description": "An aromatic spice used in meat curries."
+    },
+    {
+        "name": "Cardamom",
+        "malayalam_name": "ഏലക്ക",
+        "category": "Spices",
+        "description": "A fragrant spice used in payasam and biryani."
+    },
+    {
+        "name": "Cinnamon",
+        "malayalam_name": "കറുവപ്പട്ട",
+        "category": "Spices",
+        "description": "An aromatic bark used in rice and meat dishes."
+    },
+    {
+        "name": "Cloves",
+        "malayalam_name": "ഗ്രാമ്പൂ",
+        "category": "Spices",
+        "description": "Strongly aromatic dried flower buds."
+    },
+    {
+        "name": "Star Anise",
+        "malayalam_name": "തക്കോലം",
+        "category": "Spices",
+        "description": "A star-shaped spice used in aromatic rice dishes."
+    },
+    {
+        "name": "Bay Leaf",
+        "malayalam_name": "വഴനയില",
+        "category": "Spices",
+        "description": "An aromatic leaf used in rice and curry preparations."
+    },
+    {
+        "name": "Nutmeg",
+        "malayalam_name": "ജാതിക്ക",
+        "category": "Spices",
+        "description": "A fragrant spice used in selected sweet and savoury dishes."
+    },
+    {
+        "name": "Mace",
+        "malayalam_name": "ജാതിപത്രി",
+        "category": "Spices",
+        "description": "The aromatic covering of the nutmeg seed."
+    },
+    {
+        "name": "Asafoetida",
+        "malayalam_name": "കായം",
+        "category": "Spices",
+        "description": "A strong seasoning used in sambar and rasam."
+    },
+    {
+        "name": "Dried Red Chilli",
+        "malayalam_name": "വറ്റൽമുളക്",
+        "category": "Spices",
+        "description": "Whole dried chillies used in tempering."
+    },
+    {
+        "name": "Garam Masala",
+        "malayalam_name": "ഗരം മസാല",
+        "category": "Spices",
+        "description": "A blend of aromatic ground spices."
+    },
+    {
+        "name": "Sambar Powder",
+        "malayalam_name": "സാമ്പാർ പൊടി",
+        "category": "Spices",
+        "description": "A spice mixture used to prepare sambar."
+    },
+    {
+        "name": "Kashmiri Chilli Powder",
+        "malayalam_name": "കാശ്മീരി മുളകുപൊടി",
+        "category": "Spices",
+        "description": "A chilli powder valued for its red colour and relatively mild heat."
+    },
+    {
+        "name": "Green Gram",
+        "malayalam_name": "ചെറുപയർ",
+        "category": "Pulses",
+        "description": "Whole mung beans used in curries and payasam."
+    },
+    {
+        "name": "Black Chickpeas",
+        "malayalam_name": "കടല",
+        "category": "Pulses",
+        "description": "Dark chickpeas used in Kerala kadala curry."
+    },
+    {
+        "name": "White Chickpeas",
+        "malayalam_name": "വെള്ളക്കടല",
+        "category": "Pulses",
+        "description": "Light-coloured chickpeas used in curries."
+    },
+    {
+        "name": "Toor Dal",
+        "malayalam_name": "തുവരപ്പരിപ്പ്",
+        "category": "Pulses",
+        "description": "Split pigeon peas used in sambar."
+    },
+    {
+        "name": "Urad Dal",
+        "malayalam_name": "ഉഴുന്ന്",
+        "category": "Pulses",
+        "description": "Black gram used in dosa and idli batter."
+    },
+    {
+        "name": "Chana Dal",
+        "malayalam_name": "കടലപ്പരിപ്പ്",
+        "category": "Pulses",
+        "description": "Split chickpeas used in parippu vada."
+    },
+    {
+        "name": "Moong Dal",
+        "malayalam_name": "ചെറുപയർ പരിപ്പ്",
+        "category": "Pulses",
+        "description": "Split mung beans used in curries and payasam."
+    },
+    {
+        "name": "Cowpeas",
+        "malayalam_name": "വൻപയർ",
+        "category": "Pulses",
+        "description": "Beans traditionally used in olan and erissery."
+    },
+    {
+        "name": "Green Peas",
+        "malayalam_name": "പച്ചപ്പട്ടാണി",
+        "category": "Pulses",
+        "description": "Peas used in vegetable curries."
+    },
+    {
+        "name": "Masoor Dal",
+        "malayalam_name": "മസൂർ പരിപ്പ്",
+        "category": "Pulses",
+        "description": "Red lentils used in dal preparations."
+    },
+    {
+        "name": "Chicken",
+        "malayalam_name": "കോഴിയിറച്ചി",
+        "category": "Meat",
+        "description": "Poultry used in Kerala chicken curry and biryani."
+    },
+    {
+        "name": "Beef",
+        "malayalam_name": "ബീഫ്",
+        "category": "Meat",
+        "description": "Meat used in Kerala beef roast and fry."
+    },
+    {
+        "name": "Goat Meat",
+        "malayalam_name": "ആട്ടിറച്ചി",
+        "category": "Meat",
+        "description": "Meat used in traditional mutton curry."
+    },
+    {
+        "name": "Duck",
+        "malayalam_name": "താറാവിറച്ചി",
+        "category": "Meat",
+        "description": "Poultry used in Kuttanad-style duck curry."
+    },
+    {
+        "name": "Sardine",
+        "malayalam_name": "മത്തി",
+        "category": "Seafood",
+        "description": "A small oily fish commonly used in Kerala fish curry."
+    },
+    {
+        "name": "Mackerel",
+        "malayalam_name": "അയല",
+        "category": "Seafood",
+        "description": "A popular fish used in curries and fries."
+    },
+    {
+        "name": "Pearl Spot",
+        "malayalam_name": "കരിമീൻ",
+        "category": "Seafood",
+        "description": "A fish traditionally used in karimeen pollichathu."
+    },
+    {
+        "name": "Prawns",
+        "malayalam_name": "ചെമ്മീൻ",
+        "category": "Seafood",
+        "description": "Shellfish used in Kerala seafood curries."
+    },
+    {
+        "name": "Squid",
+        "malayalam_name": "കണവ",
+        "category": "Seafood",
+        "description": "Seafood used in spicy roasts and curries."
+    },
+    {
+        "name": "Crab",
+        "malayalam_name": "ഞണ്ട്",
+        "category": "Seafood",
+        "description": "Shellfish used in traditional crab curry."
+    },
+    {
+        "name": "Milk",
+        "malayalam_name": "പാൽ",
+        "category": "Dairy",
+        "description": "A dairy ingredient used in tea and payasam."
+    },
+    {
+        "name": "Curd",
+        "malayalam_name": "തൈര്",
+        "category": "Dairy",
+        "description": "Fermented milk used in kalan and pachadi."
+    },
+    {
+        "name": "Buttermilk",
+        "malayalam_name": "മോര്",
+        "category": "Dairy",
+        "description": "A dairy drink used in moru curry and sambharam."
+    },
+    {
+        "name": "Ghee",
+        "malayalam_name": "നെയ്യ്",
+        "category": "Dairy",
+        "description": "Clarified butter used in rice dishes and desserts."
+    },
+    {
+        "name": "Butter",
+        "malayalam_name": "വെണ്ണ",
+        "category": "Dairy",
+        "description": "A milk-derived fat used in cooking."
+    },
+    {
+        "name": "Coconut Oil",
+        "malayalam_name": "വെളിച്ചെണ്ണ",
+        "category": "Oils and Fats",
+        "description": "A traditional cooking oil widely used in Kerala."
+    },
+    {
+        "name": "Sesame Oil",
+        "malayalam_name": "നല്ലെണ്ണ",
+        "category": "Oils and Fats",
+        "description": "An oil extracted from sesame seeds."
+    },
+    {
+        "name": "Sunflower Oil",
+        "malayalam_name": "സൂര്യകാന്തി എണ്ണ",
+        "category": "Oils and Fats",
+        "description": "A neutral cooking oil used for frying."
+    },
+    {
+        "name": "Groundnut Oil",
+        "malayalam_name": "കടലയെണ്ണ",
+        "category": "Oils and Fats",
+        "description": "An oil extracted from peanuts."
+    },
+    {
+        "name": "Vegetable Oil",
+        "malayalam_name": "സസ്യ എണ്ണ",
+        "category": "Oils and Fats",
+        "description": "A general plant-based cooking oil."
+    },
+    {
+        "name": "Salt",
+        "malayalam_name": "ഉപ്പ്",
+        "category": "Other",
+        "description": "A basic seasoning used to enhance flavour."
+    },
+    {
+        "name": "Water",
+        "malayalam_name": "വെള്ളം",
+        "category": "Other",
+        "description": "Used for cooking, steaming and mixing ingredients."
+    },
+    {
+        "name": "Sugar",
+        "malayalam_name": "പഞ്ചസാര",
+        "category": "Sweeteners",
+        "description": "A sweetener used in beverages and desserts."
+    },
+    {
+        "name": "Jaggery",
+        "malayalam_name": "ശർക്കര",
+        "category": "Sweeteners",
+        "description": "Traditional unrefined sugar used in Kerala sweets."
+    },
+    {
+        "name": "Curry Leaves",
+        "malayalam_name": "കറിവേപ്പില",
+        "category": "Herbs",
+        "description": "Aromatic leaves essential to many Kerala dishes."
+    },
+    {
+        "name": "Ginger",
+        "malayalam_name": "ഇഞ്ചി",
+        "category": "Herbs and Aromatics",
+        "description": "An aromatic root used in curries and beverages."
+    },
+    {
+        "name": "Garlic",
+        "malayalam_name": "വെളുത്തുള്ളി",
+        "category": "Herbs and Aromatics",
+        "description": "An aromatic bulb used in curry preparations."
+    },
+    {
+        "name": "Green Chilli",
+        "malayalam_name": "പച്ചമുളക്",
+        "category": "Herbs and Aromatics",
+        "description": "Fresh chillies used to add heat and flavour."
+    },
+    {
+        "name": "Coconut Milk",
+        "malayalam_name": "തേങ്ങാപ്പാൽ",
+        "category": "Plant-based Milk",
+        "description": "Liquid extracted from grated coconut used in stews and curries."
+    },
+    {
+        "name": "Egg",
+        "malayalam_name": "മുട്ട",
+        "category": "Eggs",
+        "description": "Used in Kerala egg curry, egg roast and other dishes."
+    }
+]
