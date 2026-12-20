@@ -2,65 +2,120 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../core/Router.php';
-require_once __DIR__ . '/../middleware/CsrfMiddleware.php';
+/*
+|--------------------------------------------------------------------------
+| Core dependencies
+|--------------------------------------------------------------------------
+*/
 
-require_once __DIR__ . '/../controllers/AuthController.php';
-require_once __DIR__ . '/../controllers/RecipeController.php';
-require_once __DIR__ . '/../controllers/IngredientController.php';
-require_once __DIR__ . '/../controllers/RecipeIngredientController.php';
+require_once __DIR__ .
+    '/../core/Router.php';
+
+require_once __DIR__ .
+    '/../middleware/CsrfMiddleware.php';
+
+/*
+|--------------------------------------------------------------------------
+| API controllers
+|--------------------------------------------------------------------------
+*/
+
+require_once __DIR__ .
+    '/../controllers/AuthController.php';
+
+require_once __DIR__ .
+    '/../controllers/RecipeController.php';
+
+require_once __DIR__ .
+    '/../controllers/IngredientController.php';
+
+require_once __DIR__ .
+    '/../controllers/RecipeIngredientController.php';
+
+require_once __DIR__ .
+    '/../controllers/RecipeSearchController.php';
+
+require_once __DIR__ .
+    '/../controllers/FavouriteController.php';
+
+/*
+|--------------------------------------------------------------------------
+| Register API routes
+|--------------------------------------------------------------------------
+*/
 
 function registerApiRoutes(Router $router): void
 {
     /*
     |--------------------------------------------------------------------------
-    | General API Routes
+    | Application and health endpoints
     |--------------------------------------------------------------------------
     */
 
-    $router->get('/', static function (
-        Request $request,
-        array $parameters
-    ): void {
-        Response::success(
-            [
+    $router->get(
+        '/',
+        static function (
+            Request $request,
+            array $parameters = []
+        ): void {
+
+            Response::success([
+
                 'application' => 'Tasteora AI',
+
                 'version' => '1.0',
+
                 'status' => 'online'
-            ],
-            'Welcome to the Tasteora AI REST API.'
-        );
-    });
 
-    $router->get('/health', static function (
-        Request $request,
-        array $parameters
-    ): void {
-        Response::success(
-            [
+            ], 'Tasteora AI API is running.');
+        }
+    );
+
+    $router->get(
+        '/health',
+        static function (
+            Request $request,
+            array $parameters = []
+        ): void {
+
+            Response::success([
+
                 'status' => 'healthy',
-                'timestamp' => date(DATE_ATOM)
-            ],
-            'API is healthy.'
-        );
-    });
 
-    $router->get('/csrf-token', static function (
-        Request $request,
-        array $parameters
-    ): void {
-        Response::success(
-            [
-                'csrf_token' => CsrfMiddleware::getToken(),
-                'header_name' => 'X-CSRF-Token'
-            ],
-            'CSRF token retrieved successfully.'
-        );
-    });
+                'timestamp' => date(DATE_ATOM)
+
+            ], 'API health check successful.');
+        }
+    );
 
     /*
     |--------------------------------------------------------------------------
-    | Authentication Routes
+    | CSRF token endpoint
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/csrf-token',
+        static function (
+            Request $request,
+            array $parameters = []
+        ): void {
+
+            Response::success([
+
+                'csrf_token' =>
+                    CsrfMiddleware::getToken(),
+
+                'header_name' =>
+                    'X-CSRF-Token'
+
+            ], 'CSRF token retrieved successfully.');
+        }
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication routes
     |--------------------------------------------------------------------------
     */
 
@@ -91,7 +146,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Profile Routes
+    | User profile routes
     |--------------------------------------------------------------------------
     */
 
@@ -112,7 +167,38 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Public Recipe Routes
+    | Recipe search and filtering routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/recipes/search',
+        [RecipeSearchController::class, 'search']
+    );
+
+    $router->get(
+        '/recipes/filters',
+        [RecipeSearchController::class, 'filters']
+    );
+
+    $router->get(
+        '/recipes/categories',
+        [RecipeSearchController::class, 'categories']
+    );
+
+    $router->get(
+        '/recipes/regions',
+        [RecipeSearchController::class, 'regions']
+    );
+
+    $router->get(
+        '/recipes/suggestions',
+        [RecipeSearchController::class, 'suggestions']
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Public recipe routes
     |--------------------------------------------------------------------------
     */
 
@@ -133,7 +219,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Administrator Recipe Routes
+    | Administrative recipe routes
     |--------------------------------------------------------------------------
     */
 
@@ -154,7 +240,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Public Ingredient Routes
+    | Public ingredient routes
     |--------------------------------------------------------------------------
     */
 
@@ -185,7 +271,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Administrator Ingredient Routes
+    | Administrative ingredient routes
     |--------------------------------------------------------------------------
     */
 
@@ -206,7 +292,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Administrator Recipe Ingredient Routes
+    | Recipe ingredient relationship routes
     |--------------------------------------------------------------------------
     */
 
@@ -223,5 +309,68 @@ function registerApiRoutes(Router $router): void
     $router->delete(
         '/recipes/{id}/ingredients/{ingredientId}',
         [RecipeIngredientController::class, 'destroy']
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Favourite collection routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/favourites',
+        [FavouriteController::class, 'index']
+    );
+
+    $router->get(
+        '/favourites/ids',
+        [FavouriteController::class, 'ids']
+    );
+
+    $router->get(
+        '/favourites/count',
+        [FavouriteController::class, 'count']
+    );
+
+    $router->get(
+        '/favourites/summary',
+        [FavouriteController::class, 'summary']
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Favourite mutation routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->post(
+        '/favourites',
+        [FavouriteController::class, 'store']
+    );
+
+    $router->post(
+        '/favourites/toggle',
+        [FavouriteController::class, 'toggle']
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Individual favourite routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/favourites/{recipeId}/status',
+        [FavouriteController::class, 'status']
+    );
+
+    $router->get(
+        '/favourites/{recipeId}',
+        [FavouriteController::class, 'show']
+    );
+
+    $router->delete(
+        '/favourites/{recipeId}',
+        [FavouriteController::class, 'destroy']
     );
 }
