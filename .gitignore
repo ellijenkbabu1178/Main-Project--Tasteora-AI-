@@ -33,3 +33,12 @@ venv/
 # Operating system files
 Thumbs.db
 .DS_Store
+
+# Private database backups
+/backups/
+/database/backups/
+tasteora-full-*.sql
+tasteora-full-*.sql.manifest.json
+*.sql.partial
+*.sql.gz
+*.sql.zip
