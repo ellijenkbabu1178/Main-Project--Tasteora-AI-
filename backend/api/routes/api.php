@@ -4,19 +4,26 @@ declare(strict_types=1);
 
 /*
 |--------------------------------------------------------------------------
-| Core dependencies
+| API Core
 |--------------------------------------------------------------------------
 */
 
-require_once __DIR__ .
-    '/../core/Router.php';
+require_once __DIR__ . '/../core/Router.php';
+
+require_once __DIR__ . '/../core/Response.php';
+
+/*
+|--------------------------------------------------------------------------
+| API Middleware
+|--------------------------------------------------------------------------
+*/
 
 require_once __DIR__ .
     '/../middleware/CsrfMiddleware.php';
 
 /*
 |--------------------------------------------------------------------------
-| API controllers
+| API Controllers
 |--------------------------------------------------------------------------
 */
 
@@ -38,9 +45,12 @@ require_once __DIR__ .
 require_once __DIR__ .
     '/../controllers/FavouriteController.php';
 
+require_once __DIR__ .
+    '/../controllers/RatingReviewController.php';
+
 /*
 |--------------------------------------------------------------------------
-| Register API routes
+| Register API Routes
 |--------------------------------------------------------------------------
 */
 
@@ -48,74 +58,50 @@ function registerApiRoutes(Router $router): void
 {
     /*
     |--------------------------------------------------------------------------
-    | Application and health endpoints
+    | 1. System Routes
     |--------------------------------------------------------------------------
     */
 
     $router->get(
         '/',
-        static function (
-            Request $request,
-            array $parameters = []
-        ): void {
+        static function (): void {
 
             Response::success([
-
                 'application' => 'Tasteora AI',
-
                 'version' => '1.0',
-
                 'status' => 'online'
-
-            ], 'Tasteora AI API is running.');
+            ]);
         }
     );
 
     $router->get(
         '/health',
-        static function (
-            Request $request,
-            array $parameters = []
-        ): void {
+        static function (): void {
 
             Response::success([
-
                 'status' => 'healthy',
-
                 'timestamp' => date(DATE_ATOM)
-
-            ], 'API health check successful.');
+            ]);
         }
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | CSRF token endpoint
-    |--------------------------------------------------------------------------
-    */
-
     $router->get(
         '/csrf-token',
-        static function (
-            Request $request,
-            array $parameters = []
-        ): void {
+        static function (): void {
 
             Response::success([
-
                 'csrf_token' =>
                     CsrfMiddleware::getToken(),
 
                 'header_name' =>
                     'X-CSRF-Token'
-
-            ], 'CSRF token retrieved successfully.');
+            ]);
         }
     );
 
     /*
     |--------------------------------------------------------------------------
-    | Authentication routes
+    | 2. Authentication Routes
     |--------------------------------------------------------------------------
     */
 
@@ -144,12 +130,6 @@ function registerApiRoutes(Router $router): void
         [AuthController::class, 'status']
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | User profile routes
-    |--------------------------------------------------------------------------
-    */
-
     $router->get(
         '/profile',
         [AuthController::class, 'getProfile']
@@ -167,7 +147,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Recipe search and filtering routes
+    | 3. Advanced Recipe Search Routes
     |--------------------------------------------------------------------------
     */
 
@@ -198,7 +178,37 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Public recipe routes
+    | 4. Public Recipe Ranking Routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/recipes/highest-rated',
+        [
+            RatingReviewController::class,
+            'highestRated'
+        ]
+    );
+
+    $router->get(
+        '/recipes/most-rated',
+        [
+            RatingReviewController::class,
+            'mostRated'
+        ]
+    );
+
+    $router->get(
+        '/recipes/unrated',
+        [
+            RatingReviewController::class,
+            'unrated'
+        ]
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | 5. Recipe Routes
     |--------------------------------------------------------------------------
     */
 
@@ -217,12 +227,6 @@ function registerApiRoutes(Router $router): void
         [RecipeController::class, 'ingredients']
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | Administrative recipe routes
-    |--------------------------------------------------------------------------
-    */
-
     $router->post(
         '/recipes',
         [RecipeController::class, 'store']
@@ -240,7 +244,7 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Public ingredient routes
+    | 6. Ingredient Routes
     |--------------------------------------------------------------------------
     */
 
@@ -269,12 +273,6 @@ function registerApiRoutes(Router $router): void
         [IngredientController::class, 'recipes']
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | Administrative ingredient routes
-    |--------------------------------------------------------------------------
-    */
-
     $router->post(
         '/ingredients',
         [IngredientController::class, 'store']
@@ -292,28 +290,37 @@ function registerApiRoutes(Router $router): void
 
     /*
     |--------------------------------------------------------------------------
-    | Recipe ingredient relationship routes
+    | 7. Recipe Ingredient Relationship Routes
     |--------------------------------------------------------------------------
     */
 
     $router->post(
         '/recipes/{id}/ingredients',
-        [RecipeIngredientController::class, 'store']
+        [
+            RecipeIngredientController::class,
+            'store'
+        ]
     );
 
     $router->patch(
         '/recipes/{id}/ingredients/{ingredientId}',
-        [RecipeIngredientController::class, 'update']
+        [
+            RecipeIngredientController::class,
+            'update'
+        ]
     );
 
     $router->delete(
         '/recipes/{id}/ingredients/{ingredientId}',
-        [RecipeIngredientController::class, 'destroy']
+        [
+            RecipeIngredientController::class,
+            'destroy'
+        ]
     );
 
     /*
     |--------------------------------------------------------------------------
-    | Favourite collection routes
+    | 8. Favourite Routes
     |--------------------------------------------------------------------------
     */
 
@@ -337,11 +344,15 @@ function registerApiRoutes(Router $router): void
         [FavouriteController::class, 'summary']
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | Favourite mutation routes
-    |--------------------------------------------------------------------------
-    */
+    $router->get(
+        '/favourites/{recipeId}',
+        [FavouriteController::class, 'show']
+    );
+
+    $router->get(
+        '/favourites/{recipeId}/status',
+        [FavouriteController::class, 'status']
+    );
 
     $router->post(
         '/favourites',
@@ -353,24 +364,120 @@ function registerApiRoutes(Router $router): void
         [FavouriteController::class, 'toggle']
     );
 
+    $router->delete(
+        '/favourites/{recipeId}',
+        [FavouriteController::class, 'destroy']
+    );
+
     /*
     |--------------------------------------------------------------------------
-    | Individual favourite routes
+    | 9. Public Rating and Review Routes
     |--------------------------------------------------------------------------
     */
 
     $router->get(
-        '/favourites/{recipeId}/status',
-        [FavouriteController::class, 'status']
+        '/recipes/{id}/reviews',
+        [
+            RatingReviewController::class,
+            'reviews'
+        ]
     );
 
     $router->get(
-        '/favourites/{recipeId}',
-        [FavouriteController::class, 'show']
+        '/recipes/{id}/ratings/statistics',
+        [
+            RatingReviewController::class,
+            'statistics'
+        ]
+    );
+
+    $router->get(
+        '/reviews/recent',
+        [
+            RatingReviewController::class,
+            'recent'
+        ]
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | 10. Personal Rating Routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/ratings/me',
+        [
+            RatingReviewController::class,
+            'myRatings'
+        ]
+    );
+
+    $router->get(
+        '/ratings/me/count',
+        [
+            RatingReviewController::class,
+            'myCount'
+        ]
+    );
+
+    $router->get(
+        '/recipes/{id}/ratings/me',
+        [
+            RatingReviewController::class,
+            'myRating'
+        ]
+    );
+
+    $router->get(
+        '/recipes/{id}/ratings/status',
+        [
+            RatingReviewController::class,
+            'status'
+        ]
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | 11. Rating Management Routes
+    |--------------------------------------------------------------------------
+    */
+
+    $router->post(
+        '/ratings',
+        [
+            RatingReviewController::class,
+            'store'
+        ]
+    );
+
+    $router->patch(
+        '/ratings/{id}',
+        [
+            RatingReviewController::class,
+            'update'
+        ]
     );
 
     $router->delete(
-        '/favourites/{recipeId}',
-        [FavouriteController::class, 'destroy']
+        '/ratings/{id}',
+        [
+            RatingReviewController::class,
+            'destroy'
+        ]
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | 12. Administrator Rating Analytics
+    |--------------------------------------------------------------------------
+    */
+
+    $router->get(
+        '/admin/ratings/statistics',
+        [
+            RatingReviewController::class,
+            'globalStatistics'
+        ]
     );
 }
