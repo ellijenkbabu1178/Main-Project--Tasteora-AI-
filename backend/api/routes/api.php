@@ -480,4 +480,51 @@ function registerApiRoutes(Router $router): void
             'globalStatistics'
         ]
     );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Recipe Submission API
+    |--------------------------------------------------------------------------
+    */
+
+    require_once __DIR__ .
+        '/../controllers/RecipeSubmissionController.php';
+
+    $router->post('/submissions',
+        [RecipeSubmissionController::class, 'store']);
+
+    $router->get('/submissions',
+        [RecipeSubmissionController::class, 'index']);
+
+    $router->get('/submissions/pending',
+        [RecipeSubmissionController::class, 'pending']);
+
+    $router->get('/submissions/approved',
+        [RecipeSubmissionController::class, 'approved']);
+
+    $router->get('/submissions/rejected',
+        [RecipeSubmissionController::class, 'rejected']);
+
+    $router->get('/submissions/statistics',
+        [RecipeSubmissionController::class, 'statistics']);
+
+    $router->get('/submissions/dashboard',
+        [RecipeSubmissionController::class, 'dashboard']);
+
+    $router->get('/submissions/{id}/feedback',
+        [RecipeSubmissionController::class, 'feedback']);
+
+    $router->get('/submissions/{id}/actions',
+        [RecipeSubmissionController::class, 'actions']);
+
+    $router->get('/submissions/{id}',
+        [RecipeSubmissionController::class, 'show']);
+
+    $router->patch('/submissions/{id}',
+        [RecipeSubmissionController::class, 'update']);
+
+    $router->delete('/submissions/{id}',
+        [RecipeSubmissionController::class, 'destroy']);
+
 }
