@@ -54,8 +54,35 @@ require_once __DIR__ .
 |--------------------------------------------------------------------------
 */
 
+require_once __DIR__ . '/../controllers/AdminModerationController.php';
+require_once __DIR__ . '/../controllers/AdminAnalyticsController.php';
+
 function registerApiRoutes(Router $router): void
 {
+    // Administrator moderation and analytics
+    $router->get('/admin/submissions', [AdminModerationController::class, 'index']);
+    $router->get('/admin/submissions/pending', [AdminModerationController::class, 'pending']);
+    $router->get('/admin/submissions/approved', [AdminModerationController::class, 'approved']);
+    $router->get('/admin/submissions/rejected', [AdminModerationController::class, 'rejected']);
+    $router->get('/admin/submissions/{id}', [AdminModerationController::class, 'show']);
+    $router->get('/admin/submissions/{id}/options', [AdminModerationController::class, 'options']);
+    $router->get('/admin/submissions/{id}/approval-preview', [AdminModerationController::class, 'approvalPreview']);
+    $router->post('/admin/submissions/{id}/approve', [AdminModerationController::class, 'approve']);
+    $router->post('/admin/submissions/{id}/reject', [AdminModerationController::class, 'reject']);
+    $router->get('/admin/contributors/{id}/submissions', [AdminModerationController::class, 'contributorSubmissions']);
+    $router->get('/admin/contributors/{id}/summary', [AdminModerationController::class, 'contributorSummary']);
+    $router->get('/admin/contributors/{id}/statistics', [AdminAnalyticsController::class, 'contributorStatistics']);
+    $router->get('/admin/dashboard', [AdminAnalyticsController::class, 'dashboard']);
+    $router->get('/admin/analytics', [AdminAnalyticsController::class, 'analytics']);
+    $router->get('/admin/analytics/moderation-time', [AdminAnalyticsController::class, 'moderationTime']);
+    $router->get('/admin/analytics/top-contributors', [AdminAnalyticsController::class, 'topContributors']);
+    $router->get('/admin/analytics/regions', [AdminAnalyticsController::class, 'regions']);
+    $router->get('/admin/analytics/categories', [AdminAnalyticsController::class, 'categories']);
+    $router->get('/admin/analytics/dietary-types', [AdminAnalyticsController::class, 'dietaryTypes']);
+    $router->get('/admin/analytics/difficulties', [AdminAnalyticsController::class, 'difficulties']);
+    $router->get('/admin/analytics/monthly-trends', [AdminAnalyticsController::class, 'monthlyTrends']);
+    $router->get('/admin/analytics/reviewers', [AdminAnalyticsController::class, 'reviewers']);
+
     /*
     |--------------------------------------------------------------------------
     | 1. System Routes
